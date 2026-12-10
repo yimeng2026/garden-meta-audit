@@ -1,0 +1,32 @@
+name: weekly-audit
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: run meta-audit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AUDIT_PAT: ${{ secrets.AUDIT_PAT || '' }}
+        run: |
+          if [ -n "$AUDIT_PAT" ]; then
+            python tools/garden_audit.py --token "$AUDIT_PAT" --out records
+          else
+            echo "AUDIT_PAT 未配置：全量审计需跨仓只读 PAT；本次仅自检"
+            python -m compileall -q tools
+          fi
+      - name: commit report
+        if: ${{ hashFiles('records/*.md') != '' }}
+        run: |
+          git config user.name "meta-audit-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add records
+          git diff --cached --quiet || (git commit -m "weekly meta-audit report" && git push)
