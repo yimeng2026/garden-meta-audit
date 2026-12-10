@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-11",
+ "audited": 34,
+ "clean": 34,
+ "issues": [],
+ "note": "ria-instruments 补齐 LICENSE 后 34/34 干净",
+ "checks": [
+  "has_license",
+  "has_description",
+  "has_readme",
+  "has_topics",
+  "public"
+ ],
+ "tool": "garden-meta-audit manual run"
+}
