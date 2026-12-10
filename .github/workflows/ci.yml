@@ -1,0 +1,34 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: compile only (元审计需 token，见 workflow_dispatch)
+        run: python -m compileall -q tools
+      - run: python -m compileall -q .
+      - name: structure
+        run: |
+          test -f README.md && test -f docs/立项说明书.md && test -f docs/数据纪律.md
+          test -f docs/复用矩阵.md && test -f templates/预注册模板.md
+          test -f templates/阶段门评审表.md && test -f ledger/ledger.csv
+          test -f NOTICE.md && test -f LICENSE && test -f docs/结项前置清单.md
+          echo structure OK
+      - name: ledger validation
+        run: |
+          python - <<'PY'
+          import csv
+          rows = list(csv.reader(open("ledger/ledger.csv", encoding="utf-8")))
+          need = ["record_id","date","project","batch","research_phase","operator",
+                  "prereg_commit","raw_file","raw_sha256","verdict","notes"]
+          miss = [c for c in need if c not in rows[0]]
+          assert not miss, "missing %s" % miss
+          i = rows[0].index("verdict"); ip = rows[0].index("research_phase")
+          for r in rows[1:]:
+              assert len(r) == len(rows[0]) and r[i] in ("通过","未通过","跳过","受阻","未运行") \
+                  and r[ip] in ("Exploratory","Confirmatory"), r
+          print("ledger OK")
+          PY
