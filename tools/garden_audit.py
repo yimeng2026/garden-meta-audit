@@ -91,6 +91,16 @@ class Audit:
         if not have:
             rep["issues"].append("tree 不可读")
             return rep
+        # 生态/组件仓（bloombloomgarden 配套）不是研究线：结构检查不适用
+        if "docs/立项说明书.md" not in have:
+            rep["out_of_scope"] = True
+            rep["scope_note"] = "生态/组件仓（非研究线）：研究线结构检查不适用；仅核查 CI 与垃圾文件"
+            if any("__pycache__" in p or p.endswith(".pyc") for p in have):
+                rep["issues"].append("含 __pycache__/.pyc 垃圾文件")
+            rep["ci"] = self.ci(repo)
+            if rep["ci"] == "failure":
+                rep["issues"].append("CI 最近一次运行失败")
+            return rep
         miss = [n for n in NEED if n not in have]
         if miss:
             rep["issues"].append("缺结构文件: %s" % miss)
@@ -100,8 +110,7 @@ class Audit:
         if lg is None:
             rep["issues"].append("ledger 不可读")
         else:
-            rows = [l for l in lg.strip().split("
-") if l]
+            rows = [l for l in lg.strip().split("\n")]
             head = rows[0].split(",")
             for k in ("verdict", "research_phase", "raw_sha256"):
                 if k not in head:
@@ -147,8 +156,7 @@ def main():
     jp = os.path.join(a.out, "%s.json" % date)
     json.dump(report, open(jp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     mp = os.path.join(a.out, "%s.md" % date)
-    with open(mp, "w", encoding="utf-8", newline="
-") as f:
+    with open(mp, "w", encoding="utf-8", newline="\n") as f:
         f.write("# 元审计报告 %s\n\n审计范围：全部 %s garden-* 仓；本次干净 %d/%d。\n\n"
                 % (date, len(results), n_clean, len(results)))
         for r in results:
