@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-10",
+ "repos_audited": 26,
+ "clean": 26,
+ "with_issues": 0,
+ "results": [
+  {
+   "repo": "garden-archive-decision",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-baserate",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-benchmark",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-claimcheck",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-contamination",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-ecosystem",
+   "issues": [],
+   "out_of_scope": true,
+   "scope_note": "生态/组件仓（非研究线）：研究线结构检查不适用；仅核查 CI 与垃圾文件",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-enclosure",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-entropy-protocol",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-fcf",
+   "issues": [],
+   "ci": "success"
+  },
+  {
+   "repo": "garden-forecast-null",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-gatekeeper",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-leakcheck",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-matfalsify",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-medfalsify",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-memristor",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-meta-audit",
+   "issues": [],
+   "ci": "success"
+  },
+  {
+   "repo": "garden-null-registry",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-nv-char",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-opt-baseline",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-qsafe-edge",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-sim2real",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-sindy-null",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-stage-gate",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-survey",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-vo2",
+   "issues": [],
+   "fcf_migration": "pending",
+   "ci": "success"
+  },
+  {
+   "repo": "garden-widgets",
+   "issues": [],
+   "out_of_scope": true,
+   "scope_note": "生态/组件仓（非研究线）：研究线结构检查不适用；仅核查 CI 与垃圾文件",
+   "ci": "success"
+  }
+ ]
+}
